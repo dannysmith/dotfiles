@@ -26,7 +26,8 @@ I want to share some of my preferences here so we can be more aligned as we work
 
 ## Bash
 
-- Look at what commands actually print. Long output is saved to a file you can grep or tail afterwards, so don't pre-filter through `head`/`tail`/`grep` or wrap commands in scripts that print `ok`/`FAIL` by default: that throws away the detail you need when something goes wrong, and a pipe hides the exit code. This matters most for slow commands (builds, full test suites) you can't cheaply rerun: run them bare or redirect to `$TMPDIR/<name>.log 2>&1; echo "exit $?"`, then search the log. Filtering is fine when you know exactly what you want, like `git log --oneline | head`.
+- Look at what commands actually print. Long output is saved to a file you can grep or tail afterwards, so don't pre-filter through `head`/`tail`/`grep` or wrap commands in scripts that print `ok`/`FAIL` by default: that throws away the detail you need when something goes wrong, and a pipe hides the exit code. This matters most for slow commands (builds, full test suites) you can't cheaply rerun: run them bare or redirect to `<scratchpad>/<name>.log 2>&1; echo "exit $?"`, then search the log. Filtering is fine when you know exactly what you want, like `git log --oneline | head`.
+- Put temporary files in your session scratchpad, using the full path from your system prompt, rather than `$TMPDIR` or `/tmp`, which all sessions share. That path works both inside and outside the sandbox. Anything another session will need goes in `docs/tasks-todo/temporary/` if the project has it. For an earlier session's files, look in its scratchpad, next to yours under the project's temp folder.
 - Prefer several small Bash calls to one long chain. Each gets its own output and exit status, and independent ones can run in parallel.
 
 ### Sandbox
