@@ -1,0 +1,2 @@
+[aliases]
+new = "git fetch origin {{ default_branch }} && wt switch --create {{ args }} --base origin/{{ default_branch }}"
